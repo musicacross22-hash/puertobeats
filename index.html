@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puerto Beats · Sunset bar en Playa Blanca, Coronel</title>
+<meta name="claude:search" content="Sitio web tropical de un sunset bar frente a la playa. Muestra la carta de lunch, cocina, barra y onces con fotos y precios, horarios, ubicación y redes. Incluye un formulario de reserva que arma un mensaje para WhatsApp.">
+<meta name="description" content="Puerto Beats — Sunset bar con vista 360 a la playa. Playa Blanca, Avenida Felipe Gatica, Coronel. Atención todos los días desde las 12:00.">
+<meta name="theme-color" content="#0b1222">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Kaushan+Script&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#0b1222; --azul:#111a30; --panel:#16213b; --linea:#25324f;
+    --amarillo:#f8d55a; --celeste:#5fd8e2; --naranja:#f08a3c; --oro:#b8902f;
+    --texto:#eef2f8; --suave:#a9b4c8;
+    --cafe:#4a2c20; --cafe2:#5a3627; --crema:#f3dcc0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:120px}
+  body{font-family:"Oswald",system-ui,sans-serif;background:var(--noche);color:var(--texto);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .sucio{font-family:"Rubik Dirt",Impact,sans-serif;font-weight:400;color:var(--amarillo);line-height:.95;letter-spacing:.01em}
+  .script{font-family:"Kaushan Script",cursive;color:var(--celeste);font-weight:400}
+
+  /* NAV */
+  .nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 26px;transition:background .3s}
+  .nav.solida{background:rgba(11,18,34,.95);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--linea)}
+  .nav img{height:30px;opacity:0;transition:opacity .3s}
+  .nav.solida img{opacity:1}
+  .nav ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+  .nav ul a{text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:500}
+  .nav ul a:hover{color:var(--amarillo)}
+  .nav .res{color:var(--noche);background:var(--amarillo);padding:6px 14px;border-radius:999px}
+  .nav .res:hover{color:var(--noche);background:var(--celeste)}
+
+  /* HERO */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;
+        background:#1b2440 url(img/hero.jpg) center 62%/cover no-repeat;padding:110px 20px 70px}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     linear-gradient(180deg,rgba(11,18,34,.55) 0%,rgba(11,18,34,.05) 22%,rgba(11,18,34,.0) 55%,rgba(11,18,34,.85) 100%),
+     radial-gradient(ellipse at 50% 46%,rgba(11,18,34,.55),transparent 60%)}
+  @media (min-width:641px){
+    .hero{background-position:center 100%}
+    .hero::before{background:
+      linear-gradient(180deg,rgba(11,18,34,.8) 0%,rgba(11,18,34,.25) 22%,rgba(11,18,34,.05) 35%,rgba(11,18,34,0) 60%,rgba(11,18,34,.85) 100%),
+      linear-gradient(90deg,rgba(11,18,34,.7) 0%,rgba(11,18,34,.35) 40%,transparent 65%),
+      radial-gradient(ellipse at 50% 46%,rgba(11,18,34,.45),transparent 60%)}
+  }
+  .hero>*{position:relative}
+  .hero .logo{width:min(560px,86vw);margin:0 auto;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55))}
+  .hero .script{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-top:6px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .hero p.lead{font-size:1.05rem;letter-spacing:.22em;text-transform:uppercase;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:inherit;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:.9rem;
+       padding:13px 24px;border-radius:999px;border:2px solid var(--amarillo);color:var(--amarillo);background:rgba(11,18,34,.35);cursor:pointer;transition:.2s}
+  .btn:hover{background:var(--amarillo);color:var(--noche)}
+  .btn.lleno{background:var(--amarillo);color:var(--noche)}
+  .btn.lleno:hover{background:var(--celeste);border-color:var(--celeste)}
+  .btn.cel{border-color:var(--celeste);color:var(--celeste)}
+  .btn.cel:hover{background:var(--celeste);color:var(--noche)}
+
+  /* HORARIOS */
+  .horas{background:var(--oro);color:var(--noche)}
+  .horas .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+  .horas div{padding:18px 14px;text-align:center;border-right:1px solid rgba(11,18,34,.2)}
+  .horas div:last-child{border:0}
+  .horas b{display:block;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem}
+  .horas span{font-size:1.25rem;font-weight:500}
+
+  /* SECCIONES */
+  section{padding:90px 20px}
+  .cont{max-width:1180px;margin:0 auto}
+  .cab{text-align:center;margin-bottom:34px}
+  .cab .script{font-size:clamp(1.8rem,4vw,2.6rem);display:block;margin-bottom:-6px}
+  .cab h2{font-size:clamp(3rem,9vw,5.6rem)}
+  .cab p{color:var(--suave);font-size:1.05rem;margin-top:10px}
+
+  /* TABS */
+  .tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;position:sticky;top:58px;z-index:10;padding:12px 0;background:var(--noche)}
+  .tab{font:inherit;font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;padding:10px 22px;border-radius:999px;cursor:pointer;
+       background:transparent;color:var(--texto);border:2px solid var(--linea)}
+  .tab[aria-selected="true"]{background:var(--amarillo);border-color:var(--amarillo);color:var(--noche)}
+  .tab small{display:block;font-size:.66rem;letter-spacing:.1em;opacity:.8;font-weight:400}
+  .indice{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 26px}
+  .indice a{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--celeste);text-decoration:none;padding:4px 10px;border:1px solid var(--linea);border-radius:999px}
+  .indice a:hover{border-color:var(--celeste)}
+  .aviso-tab{text-align:center;color:var(--suave);margin:4px 0 6px;font-size:.95rem}
+  .panel[hidden]{display:none}
+
+  /* GRUPOS */
+  .grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .grupo{background:var(--azul);border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+  .grupo.ancho{grid-column:1/-1}
+  .foto{position:relative;aspect-ratio:16/7;background:#000 center/cover no-repeat}
+  .foto::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,var(--azul))}
+  .titbar{position:relative;padding:18px 24px 4px}
+  .foto + .titbar{margin-top:-56px;z-index:1}
+  .titbar .script{font-size:1.6rem;display:block;margin-bottom:-8px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .titbar h3{font-size:clamp(2.2rem,5vw,3rem);text-shadow:0 3px 12px rgba(0,0,0,.6)}
+  .banda{height:6px;background:var(--oro);margin:6px 24px 0;border-radius:3px;max-width:120px}
+  .cuerpo{padding:10px 24px 24px}
+  .nota{color:var(--celeste);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;margin:6px 0 4px}
+  .item{padding:12px 0;border-bottom:1px dashed #2d3b5c}
+  .item:last-child{border-bottom:0}
+  .fila{display:flex;align-items:baseline;gap:12px}
+  .nom{font-size:1.12rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+  .item:nth-child(even) .nom{color:var(--celeste)}
+  .pts{flex:1;border-bottom:2px dotted #34466c;transform:translateY(-5px);min-width:12px}
+  .pre{font-weight:600;color:var(--amarillo);white-space:nowrap;font-size:1.05rem;text-align:right}
+  .pre small{color:var(--celeste);font-weight:400;font-size:.85em}
+  .des{color:#f3d98a;font-weight:300;font-size:.95rem;margin-top:2px;max-width:520px}
+  .simple .item{padding:7px 0}
+  .lista{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .lista li{border:1px solid var(--linea);border-radius:999px;padding:4px 12px;font-size:.92rem}
+  .sub{font-family:"Rubik Dirt",Impact,sans-serif;color:var(--celeste);font-size:1.7rem;margin:18px 0 0;border-bottom:3px solid var(--celeste);display:inline-block;line-height:1.1;padding-bottom:2px}
+  .paso{margin-top:12px}
+  .paso b{color:var(--celeste);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+  .paso p{color:#f3d98a;font-weight:300}
+
+  /* BURGERS */
+  .burgers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:4px 24px 24px}
+  .burger{border:2px dotted var(--naranja);border-radius:16px;overflow:hidden;background:#0d1528;display:flex;flex-direction:column}
+  .burger img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .burger div{padding:12px 14px 16px;text-align:center;flex:1;display:flex;flex-direction:column}
+  .burger h4{font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:1.15rem}
+  .burger p{color:#f3d98a;font-weight:300;font-size:.92rem;margin:4px 0 8px;flex:1}
+  .burger span{color:var(--amarillo);font-weight:600;font-size:1.1rem}
+
+  /* ONCES */
+  #onces{background:var(--cafe);background-image:radial-gradient(circle at 90% 10%,rgba(240,138,60,.25),transparent 40%),radial-gradient(circle at 0% 100%,rgba(243,220,192,.08),transparent 45%)}
+  #onces .cab h2{font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.18em;color:var(--crema);font-size:clamp(2.6rem,7vw,4.2rem)}
+  #onces .cab .script{color:#f4a05a}
+  #onces .cab p{color:#e4c6a6}
+  .onces-top{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:20px;align-items:stretch}
+  .onces-foto{border-radius:200px 200px 24px 24px;overflow:hidden;min-height:340px;background:center/cover no-repeat}
+  .once{background:var(--cafe2);border:1px solid rgba(243,220,192,.18);border-radius:18px;padding:22px}
+  .once h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:#f4a05a;font-weight:500;letter-spacing:.14em;font-size:1.4rem;text-transform:uppercase}
+  .once h3 span{color:var(--crema);font-size:1.15rem;letter-spacing:.04em}
+  .once ul{list-style:none;margin-top:10px}
+  .once li{padding:4px 0;border-bottom:1px dashed rgba(243,220,192,.15);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;color:var(--crema)}
+  .once li em{display:block;font-style:normal;text-transform:none;letter-spacing:0;color:#f4a05a;font-size:.85rem}
+  .once .cafe{color:#e4c6a6;font-size:.88rem;margin-top:10px}
+  .onces-bot{display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;gap:20px;margin-top:20px}
+  .once .fila .nom{font-size:1rem;color:var(--crema)}
+  .once .fila .pts{border-color:rgba(243,220,192,.3)}
+  .once .fila .pre{color:#f4a05a}
+  .once .item{border-color:rgba(243,220,192,.15)}
+
+  /* VISITA */
+  #visita{position:relative;background:#0b1222 url(img/local-noche.jpg) center/cover no-repeat;padding:110px 20px}
+  #visita::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,34,.95) 0%,rgba(11,18,34,.82) 45%,rgba(11,18,34,.45) 100%)}
+  #visita .cont{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  #visita h2{font-size:clamp(3rem,8vw,5rem)}
+  .dato{margin-top:20px}
+  .dato b{display:block;color:var(--celeste);text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;font-weight:500}
+  .dato p{font-size:1.25rem}
+  .mapa{width:100%;aspect-ratio:4/3;border:0;border-radius:18px;filter:saturate(.8)}
+
+  /* RESERVAS */
+  #reservas{background:var(--azul);border-top:6px solid var(--oro)}
+  .form{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+  .campo{display:flex;flex-direction:column;gap:6px}
+  .campo.ancho{grid-column:1/-1}
+  .campo label{text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;color:var(--celeste)}
+  .campo input,.campo select,.campo textarea{font:inherit;font-weight:300;font-size:1rem;color:var(--texto);background:var(--noche);border:1px solid var(--linea);border-radius:12px;padding:12px 14px;outline:none;color-scheme:dark}
+  .campo textarea{min-height:90px;resize:vertical}
+  .campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--amarillo)}
+  .enviar{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  #r-aviso{color:var(--suave)}
+
+  footer{background:#070c18;text-align:center;padding:50px 20px 40px;color:var(--suave)}
+  footer img{width:220px;margin:0 auto 16px}
+  footer .redes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  footer small{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+  .ig svg{width:16px;height:16px}
+
+  .rev{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .rev.ver{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .grupos{grid-template-columns:minmax(0,1fr)}
+    .burgers{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .onces-top,.onces-bot{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #visita .cont{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .nav{padding:10px 14px}
+    .nav img{height:22px}
+    .nav ul{gap:12px}
+    .nav ul a{font-size:.72rem;letter-spacing:.08em}
+    .nav .hide-m{display:none}
+    .horas .in{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .horas div:nth-child(2){border-right:0}
+    .horas div:nth-child(-n+2){border-bottom:1px solid rgba(11,18,34,.2)}
+    section{padding:70px 14px}
+    .tabs{top:46px;gap:6px}
+    .tabs{flex-wrap:nowrap}
+    .tab{padding:9px 16px;font-size:.85rem}
+    .tab small{display:none}
+    .cuerpo,.titbar{padding-left:16px;padding-right:16px}
+    .burgers{padding:4px 16px 20px;gap:12px}
+    .onces-top,.onces-bot{grid-template-columns:minmax(0,1fr)}
+    .onces-foto{min-height:260px}
+    .form{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#inicio" aria-label="Inicio"><img src="img/logo.png" alt="Puerto Beats"></a>
+  <ul>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#onces">Onces</a></li>
+    <li class="hide-m"><a href="#visita">Ubicación</a></li>
+    <li><a class="res" href="#reservas">Reservar</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="inicio">
+  <div>
+    <img class="logo" src="img/logo.png" alt="Puerto Beats">
+    <p class="script">Sunset bar</p>
+    <p class="lead">Vista 360 a la playa · Playa Blanca, Coronel</p>
+    <div class="cta">
+      <a class="btn lleno" href="#carta">Ver la carta</a>
+      <a class="btn cel" href="#onces">Carta onces</a>
+      <a class="btn" href="#reservas">Reserva tu mesa</a>
+    </div>
+  </div>
+</header>
+
+<div class="horas">
+  <div class="in">
+    <div><b>Todos los días</b><span>desde 12:00</span></div>
+    <div><b>Horario lunch</b><span>12:00 – 17:00</span></div>
+    <div><b>Horario bar</b><span>desde 16:00</span></div>
+    <div><b>Onces</b><span>desde 16:00</span></div>
+  </div>
+</div>
+
+<section id="carta">
+  <div class="cont">
+    <div class="cab rev">
+      <span class="script">ha llegado la</span>
+      <h2 class="sucio">Carta</h2>
+      <p>y viene con todo. Elige qué se te antoja.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-controls="p-lunch" aria-selected="true">Lunch<small>12:00 – 17:00</small></button>
+      <button class="tab" role="tab" aria-controls="p-cocina" aria-selected="false">Cocina<small>Para picar y compartir</small></button>
+      <button class="tab" role="tab" aria-controls="p-barra" aria-selected="false">Barra<small>Desde 16:00</small></button>
+    </div>
+
+    <div class="panel" id="p-lunch" role="tabpanel"></div>
+    <div class="panel" id="p-cocina" role="tabpanel" hidden></div>
+    <div class="panel" id="p-barra" role="tabpanel" hidden></div>
+  </div>
+</section>
+
+<section id="onces">
+  <div class="cont">
+    <div class="cab rev">
+      <span class="script">desde las 16:00 hrs</span>
+      <h2>CARTA ONCES</h2>
+      <p>Churros, sopaipillas, pan amasado y cafecito frente al mar.</p>
+    </div>
+    <div class="onces-top" id="onces-top"></div>
+    <div class="onces-bot" id="onces-bot"></div>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="cont">
+    <div class="rev">
+      <span class="script" style="font-size:2rem">ven a ver el atardecer</span>
+      <h2 class="sucio">Visítanos</h2>
+      <div class="dato"><b>Dirección</b><p>Avenida Felipe Gatica, Playa Blanca<br>Coronel, Chile</p></div>
+      <div class="dato"><b>Horario</b><p>Todos los días desde las 12:00<br>Lunch 12:00 – 17:00 · Bar y onces desde 16:00</p></div>
+      <div class="cta" style="justify-content:flex-start">
+        <a class="btn lleno" href="https://www.google.com/maps/search/?api=1&query=Puerto+Beats+Avenida+Felipe+Gatica+Coronel" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn cel ig" href="https://www.instagram.com/puertobeats/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@puertobeats</a>
+      </div>
+    </div>
+    <iframe class="mapa rev" loading="lazy" title="Mapa Puerto Beats" src="https://www.google.com/maps?q=Puerto+Beats,+Avenida+Felipe+Gatica,+Coronel,+Chile&output=embed"></iframe>
+  </div>
+</section>
+
+<section id="reservas">
+  <div class="cont">
+    <div class="cab rev">
+      <span class="script">asegura tu lugar</span>
+      <h2 class="sucio">Reserva</h2>
+      <p>Completa tus datos y te llevamos a WhatsApp con la reserva lista para enviar.</p>
+    </div>
+    <form class="form rev" id="form-reserva" novalidate>
+      <div class="campo"><label for="r-nombre">Nombre</label><input id="r-nombre" name="nombre" autocomplete="name"></div>
+      <div class="campo"><label for="r-tel">Teléfono</label><input id="r-tel" name="telefono" type="tel" autocomplete="tel" placeholder="+56 9"></div>
+      <div class="campo"><label for="r-fecha">Fecha</label><input id="r-fecha" name="fecha" type="date"></div>
+      <div class="campo"><label for="r-hora">Hora</label><input id="r-hora" name="hora" type="time" step="900"></div>
+      <div class="campo"><label for="r-personas">Personas</label>
+        <select id="r-personas" name="personas"><option value="">Elegir</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option value="Más de 10">Más de 10</option></select></div>
+      <div class="campo"><label for="r-momento">Para</label>
+        <select id="r-momento" name="momento"><option value="">Cualquiera</option><option>Lunch</option><option>Onces</option><option>Bar / atardecer</option><option>Cumpleaños o celebración</option><option>Evento / after work</option></select></div>
+      <div class="campo ancho"><label for="r-com">Comentarios</label><textarea id="r-com" name="comentarios" placeholder="Terraza, silla de niño, alergias, etc."></textarea></div>
+      <div class="enviar">
+        <button class="btn lleno" type="submit">Enviar por WhatsApp</button>
+        <span id="r-aviso" role="status"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo.png" alt="Puerto Beats">
+  <p>Sunset bar · Vista 360 a la playa</p>
+  <div class="redes"><a class="btn cel ig" href="https://www.instagram.com/puertobeats/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@puertobeats</a></div>
+  <small>Playa Blanca · Avenida Felipe Gatica · Coronel</small>
+</footer>
+
+<script>
+{
+/* ============== CARTA ==============
+   Ítem: [nombre, precio, descripción]. Precio: número o texto (ej. "ind. $5.500 · Lt. $10.000").
+   Grupo: {id, t (título), k (palabra en script), foto, nota, items, simple, lista, subs, ancho} */
+const LUNCH = [
+  {t:"Carnes", k:"hora lunch", items:[
+    ["Lomo saltado",12000,"Trozos de lomo de res o pollo, salteados con cebolla morada, tomate y salsa de soja, un toque de salsa de ostras, acompañado de papas fritas y arroz."],
+    ["Lomo a lo pobre",14000,"Lomo de res a la plancha servido con papas fritas, huevo frito y cebolla caramelizada."],
+    ["Carne a la olla",10000,"Carne de res cocida lentamente con verduras y condimentos caseros, con acompañamiento a elección."],
+    ["Pechuga a la plancha",9000,"Pechuga de pollo a la plancha, jugosa y condimentada, con acompañamiento a elección."],
+  ]},
+  {t:"Pescados y mariscos", k:"del mar", items:[
+    ["Pescado frito",9000,"Merluza frita, con acompañamiento a elección."],
+    ["Mariscal caliente",9000,"Mix de mariscos frescos cocidos al vino blanco (preparación caliente)."],
+    ["Machas salsa verde",10000,"Machas servidas en una suave salsa verde tradicional (cebolla y verdura)."],
+    ["Salmón a la plancha",10000,"Filete de salmón sellado a la plancha, con aliños suaves y acompañamiento a elección."],
+    ["Reineta",10000,"Filete de reineta a la plancha o frita y acompañamiento a elección."],
+  ]},
+  {t:"Carapachos", k:"clásicos", items:[
+    ["Carapacho mayo",10000,"Carapacho aliñado con limón, cebolla y cilantro en una cama de lechuga, con mezcla cremosa de mayonesa, acompañado de papas mayo."],
+    ["Carapacho macha",13000,"Carapacho aliñado con limón, cebolla y cilantro y machas en salsa cremosa de mayonesa, acompañado de papas mayo."],
+    ["Carapacho camarón",15000,"Carapacho aliñado con limón, cebolla y cilantro y camarones en salsa cremosa de mayonesa, acompañado de papas mayo."],
+  ]},
+  {t:"Acompaña y suma", k:"a tu gusto", lista:{t:"Acompañamientos", l:["Arroz","Papas mayo","Puré","Verduras salteadas"]}, items:[
+    ["Extra papas fritas","+ $1.500"],
+    ["Extra a lo pobre","+ $3.000","Papas fritas, cebolla caramelizada y dos huevos fritos."],
+    ["Salsa margarita","+ $3.000","Mix de mariscos, cebolla, ajo, vino blanco y crema."],
+  ]},
+  {t:"Ensaladas", k:"frescas", items:[
+    ["Ensalada César",9000,"Clásica mezcla de lechuga, cebolla morada, tomates cherry, pollo, crutones, queso parmesano y aderezo César."],
+    ["Ensalada marina",10000,"Ensalada fresca de lechuga con machas, camarones, choritos, aros de calamar apanados, limón y aliños frescos."],
+    ["Ensalada fresca",3500,"Ensalada de lechuga, palta y palmitos."],
+    ["Ensalada a la chilena",3000,"Ensalada de tomate y cebolla."],
+    ["Ensalada familiar surtida",5500],
+  ]},
+  {t:"Menú de niños", k:"pa' los cabros", items:[
+    ["Salchipapas",5500,"Papas fritas acompañadas de salchichas doradas."],
+    ["Papas nuggets",5500,"Papas fritas acompañadas de crujientes nuggets de pollo."],
+  ]},
+];
+
+const BURGERS = [
+  ["Bosque","burger-bosque.jpg","Burger casera, lechuga, tocino, queso mantecoso, champiñones y mayo."],
+  ["Americana","burger-americana.jpg","Burger casera, tocino, queso cheddar, aros de cebolla, mayo y BBQ de la casa."],
+  ["Suprema","burger-suprema.jpg","Burger casera, queso cheddar, champiñones, cebolla caramelizada y BBQ de la casa."],
+  ["Campestre","burger-campestre.jpg","Burger casera, lechuga, tomate, pepinillos, cebolla morada y mayo."],
+];
+
+const COCINA = [
+  {t:"Tablas", k:"para compartir", foto:"tablas.jpg", ancho:true, items:[
+    ["Tabla marina",16000,"Ceviche de machas, camarones salteados, choritos en salsa verde, aritos de calamar apanados, palmitos en rodajas, galletas saladas, salsa lactonesa verde y salsa lactonesa picante."],
+    ["Tabla terrestre",16000,"Carne salteada de res, pechuga de pollo a la crema, queso mantecoso en trocitos, aceitunas, salame, crostinis, salsa lactonesa verde y salsa lactonesa picante."],
+  ]},
+  {t:"Ceviche", k:"fresco", foto:"ceviche.jpg", items:[
+    ["Camarón reineta",9000,"Camarón, reineta, cebolla morada, morrón, leche de tigre, choclo peruano, acompañado de tostadas."],
+    ["Salmón palta",9000,"Salmón, trozos de palta, cebolla morada, morrón, leche de tigre, choclo peruano, acompañado de tostadas."],
+    ["Reineta salmón",9000,"Reineta, salmón, cebolla morada, morrón, leche de tigre, choclo peruano, acompañado de tostadas."],
+    ["Macha reineta",9000,"Macha, reineta, cebolla morada, morrón, leche de tigre, choclo peruano, acompañado de tostadas."],
+  ]},
+  {t:"Sushi", k:"delicioso", foto:"sushi.jpg", sushi:true},
+  {t:"Burger", k:"caseras", burgers:true, ancho:true, nota:"Todas las burger incluyen porción de papas fritas · $9.500 c/u"},
+  {t:"Papas fritas", k:"crujientes", foto:"papas.jpg", items:[
+    ["Ave choclo","ind. $8.000 · fam. $13.000","Crujientes papas fritas cubiertas con una exquisita salsa de pollo choclo a la crema."],
+    ["Ave tocino champiñón","ind. $8.000 · fam. $13.000","Crujientes papas fritas cubiertas con salsa de pollo a la crema, champiñones con queso y un exquisito toque de trocitos de tocino."],
+    ["Mechada","ind. $9.000 · fam. $15.000","Crujientes papas fritas cubiertas con una deliciosa carne mechada, acompañadas con queso fundido y un toque de fresco perejil."],
+    ["Salchipapas","ind. $6.000 · fam. $10.000","Crujientes papas fritas cubiertas con deliciosas salchichas fritas."],
+    ["Papas fritas","ind. $5.000 · fam. $9.000"],
+  ]},
+  {t:"Pizzas", k:"deliciosas", items:[
+    ["Ave champiñón",12900,"Masa de pizza cubierta con salsa de tomates, pollo y champiñón salteados a la mantequilla, crema de leche, tomates, queso mozzarella y perejil."],
+    ["Mechada",12900,"Masa de pizza cubierta con salsa de tomates, carne mechada de res, rodajas de tomate fresco, cebolla caramelizada, queso mozzarella y orégano."],
+    ["Napolitana",9900,"Masa de pizza cubierta con salsa de tomates, rodajas de tomate fresco, láminas de jamón y queso mozzarella."],
+    ["Vegetariana",9900,"Masa de pizza cubierta con salsa de tomates, pimentón verde y rojo, champiñones y choclo, todo salteado en mantequilla, y queso mozzarella."],
+  ]},
+  {t:"Empanadas", k:"fritas", foto:"empanadas.jpg", ancho:true, nota:"$2.000 c/u", items:[
+    ["Macha queso","$2.000","Rellena con macha fresca, crema, ciboulette y queso derretido."],
+    ["Camarón queso","$2.000","Rellena de camarones salteados, con toque de crema y queso derretido."],
+    ["Marisco","$2.000","Rellena con un pino de cebolla, macha, piure, aceituna y huevo duro."],
+    ["Pollo choclo queso","$2.000","Rellena con pechuga de pollo, choclo en grano, crema y pimentón rojo."],
+    ["Mechada queso","$2.000","Rellena con carne cocida con verduras y queso derretido."],
+    ["Queso","$2.000","Rellena con queso mantecoso."],
+    ["Espinaca a la crema","$2.000","Rellena con espinaca a la crema, champiñón y choclo en granos."],
+  ]},
+];
+
+const BARRA = [
+  {t:"Cócteles", k:"pal' atardecer", items:[
+    ["Tequila margarita",5500,"Tequila, triple sec, jugo natural de limón y azúcar flor."],
+    ["Tequila sunrise",5500,"Tequila, jugo de naranja, granadina, rodaja de naranja."],
+    ["Piña colada",6500,"Ron, ron de coco, crema de coco, crema de leche, azúcar y coco."],
+    ["Frutilla colada",6500,"Ron, ron de coco, crema de coco, crema de leche, frutilla, azúcar y coco."],
+    ["Laguna azul cream",6500,"Vodka, curazao, crema de leche y azúcar flor."],
+    ["Ruso negro",5500,"Vodka, licor de café y marrasquino."],
+    ["Ruso blanco",6500,"Vodka, licor de café, crema de leche, azúcar, marrasquino y café."],
+    ["Tropical gin",8000,"Gin, Red Bull y pulpa de sabores."],
+    ["Borgoña",4000,"Vino tinto, goma de la casa y frutillas naturales."],
+    ["Borgoña con helado",4500,"Vino tinto, goma de la casa, frutillas naturales y helado de frutilla."],
+    ["Pisco sour",4500,"Pisco, jugo natural de limón y azúcar flor."],
+    ["Clavo oxidado",6500,"Whisky, Drambuie, clavos de olor y rodaja de naranja."],
+    ["Aperol spritz",6500,"Aperol, espumante, soda y naranja fresca."],
+    ["Ramazzotti",6500,"Ramazzotti, espumante, soda, naranja y arándanos."],
+    ["Sexo en la playa",5500,"Vodka, jugo de naranja y granadina."],
+  ]},
+  {t:"Mojitos", k:"exquisitos", foto:"mojitos.jpg", items:[
+    ["Mojito cubano","ind. $5.500 · Lt. $10.000","Ron, jugo de limón, goma, hojas de menta frescas y soda."],
+    ["Mojito piña","ind. $5.500 · Lt. $10.000","Ron, jugo de limón, goma, menta fresca, pulpa de piña y soda."],
+    ["Mojito frutilla","ind. $5.500 · Lt. $10.000","Ron, jugo de limón, goma, menta fresca, pulpa de frutilla y soda."],
+    ["Mojito frambuesa","ind. $5.500 · Lt. $10.000","Ron, jugo de limón, goma, menta fresca, pulpa de frambuesa y soda."],
+    ["Mojito maracuyá","ind. $5.500 · Lt. $10.000","Ron, jugo de limón, goma, menta fresca, pulpa de maracuyá y soda."],
+    ["Mojito mango","ind. $5.500 · Lt. $10.000","Ron, jugo de limón, goma, menta fresca, pulpa de mango y soda."],
+    ["Mojito chocolate","ind. $6.900","Ron, licor de cacao, salsa de chocolate, hojas de menta y soda."],
+    ["Mojito Jack Daniel's","ind. $6.900","Jack Daniel's N°7, jugo de limón, goma, menta fresca y soda."],
+    ["Mojito Jack Honey","ind. $6.900","Jack Honey, jugo de limón, goma, menta fresca y soda."],
+    ["Mojito Jägermeister","ind. $6.900","Jägermeister, jugo de limón, goma, menta fresca y soda."],
+  ]},
+  {t:"Destilados", k:"al seco o combinado", foto:"destilados.jpg", simple:true, subs:[
+    ["Pisco",[["Mistral 35°",4500],["Mistral Nobel",5500]]],
+    ["Gin",[["Bombay",5000],["Beefeater",5500],["Tanqueray",5500]]],
+    ["Ron",[["Abuelo Añejo",4500],["Havana Club Añejo Especial",5000],["Havana Club Añejo 7 años",6500]]],
+    ["Whisky",[["Ballantine's Finest",5000],["Johnnie Walker Red",5000],["Johnnie Walker Black",6500],["Chivas Regal 12 años",6500],["Jack Daniel's Fire",6500],["Jack Daniel's Honey",6500],["Jack Daniel's Apple",6500]]],
+    ["Vodka",[["Stolichnaya",5000],["Absolut Blue",5500]]],
+    ["Tequila",[["Shot Sombrero Negro",3000]]],
+  ]},
+  {t:"Cervezas", k:"bien heladas", foto:"cervezas.jpg", simple:true, nota:"Cervezas de litro no disponibles en horario lunch", items:[
+    ["Royal Guard","ind. $2.800 · Lt. $6.000"],["Heineken","ind. $2.800 · Lt. $6.000"],
+    ["Budweiser",2800],["Stella Artois",2800],["Corona",2800],["Sol",2800],
+    ["Austral Calafate",3300],["Dolbek Maqui",3300],["Kunstmann Torobayo",3300],["Kunstmann Arándano",3300],
+    ["Austral Calafate 500 cc",5000],["Kunstmann Torobayo 500 cc",5000],["Coors 620 cc",5000],
+    ["Heineken sin alcohol",2800],["Base de michelada",2000],
+  ]},
+  {t:"Vinos", k:"para la mesa", simple:true, items:[
+    ["Botella vino blanco reserva",10000],["Botella vino tinto reserva",10000],
+    ["Botella vino blanco varietal",6500],["Botella vino tinto varietal",6500],
+    ["Botellín vino tinto (187 cc)",3000],["Botellín vino blanco (187 cc)",3000],
+  ]},
+  {t:"Bebestibles", k:"sin alcohol", foto:"jugos.jpg", simple:true, subs:[
+    ["Jugos naturales",[["Frutilla",2800],["Frambuesa",2800],["Piña",2800],["Mango",2800],["Maracuyá",2800],["Limonada (variedades)",3900]]],
+    ["Bebidas",[["Coca-Cola / Coca-Cola Zero",1800],["Fanta",1800],["Sprite / Sprite Zero",1800],["Kem Piña",1800],["Bilz",1800],["Pap",1800],["Limón Soda",1800],["Pepsi / Pepsi Zero",1800],["Red Bull",3000]]],
+    ["Agua y caliente",[["Agua mineral con gas",1800],["Agua mineral sin gas",1800],["Té",2000],["Café",2500]]],
+  ]},
+];
+
+const fmt = p => typeof p === "number" ? "$" + p.toLocaleString("es-CL") : p;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const item = ([n,p,d]) => `<div class="item"><div class="fila"><span class="nom">${esc(n)}</span><span class="pts"></span><span class="pre">${esc(fmt(p))}</span></div>${d?`<p class="des">${esc(d)}</p>`:""}</div>`;
+
+function grupo(g, id){
+  let h = `<article class="grupo rev ${g.ancho?"ancho":""} ${g.simple?"simple":""}" id="${id}">`;
+  if (g.foto) h += `<div class="foto" style="background-image:url(img/${g.foto})" role="img" aria-label="${esc(g.t)}"></div>`;
+  h += `<div class="titbar"><span class="script">${esc(g.k||"")}</span><h3 class="sucio">${esc(g.t)}</h3></div><div class="banda"></div>`;
+  if (g.burgers){
+    h += `<div class="cuerpo"><p class="nota">${esc(g.nota)}</p></div><div class="burgers">` +
+      BURGERS.map(([n,f,d])=>`<div class="burger"><img src="img/${f}" alt="Burger ${esc(n)}" loading="lazy"><div><h4>${esc(n)}</h4><p>${esc(d)}</p><span>$9.500</span></div></div>`).join("") + `</div>`;
+    return h + `</article>`;
+  }
+  h += `<div class="cuerpo">`;
+  if (g.nota) h += `<p class="nota">${esc(g.nota)}</p>`;
+  if (g.sushi){
+    h += item(["Arma tu sushi",8900]) +
+      `<div class="paso"><b>Paso 1 · Elige tu envoltura</b><p>Panko · Queso crema · Salmón · Palta</p></div>
+       <div class="paso"><b>Paso 2 · Ingrediente principal (+ base queso crema)</b><p>Camarón · Salmón · Pollo</p></div>
+       <div class="paso"><b>Paso 3 · Elige 2 ingredientes secundarios</b><p>Palta · Palmitos · Cebollín · Choclo · Morrón · Pepinillos · Aceitunas</p></div>
+       <div style="height:14px"></div>` + item(["Arma tu handroll",5000]) +
+      `<div class="paso"><b>Paso 1 · Ingrediente principal (+ base queso crema)</b><p>Camarón · Pollo</p></div>
+       <div class="paso"><b>Paso 2 · Ingredientes secundarios</b><p>Palta · Palmitos · Cebollín · Choclo · Morrón · Pepinillos · Aceitunas</p></div>`;
+  }
+  if (g.lista) h += `<p class="nota">${esc(g.lista.t)}</p><ul class="lista">${g.lista.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div style="height:8px"></div>`;
+  if (g.items) h += g.items.map(item).join("");
+  if (g.subs) h += g.subs.map(([s,its])=>`<h4 class="sub">${esc(s)}</h4>${its.map(item).join("")}`).join("");
+  return h + `</div></article>`;
+}
+
+function pintar(panelId, data, aviso){
+  const p = document.getElementById(panelId);
+  const ids = data.map((g,i)=>`${panelId}-${i}`);
+  p.innerHTML = (aviso?`<p class="aviso-tab">${esc(aviso)}</p>`:"") +
+    `<nav class="indice">${data.map((g,i)=>`<a href="#${ids[i]}">${esc(g.t)}</a>`).join("")}</nav>` +
+    `<div class="grupos">${data.map((g,i)=>grupo(g,ids[i])).join("")}</div>`;
+}
+pintar("p-lunch", LUNCH, "Disponible de 12:00 a 17:00 hrs");
+pintar("p-cocina", COCINA);
+pintar("p-barra", BARRA, "Horario bar desde las 16:00 hrs");
+
+/* ============== ONCES ============== */
+const ONCES = [
+  ["Once 1",["2 churros","1 calzón roto","1 pan amasado","2 sopaipillas","Salsa de manjar","Salsa de frambuesa","Mantequilla","Café a elección o té"]],
+  ["Once 2",[["1 trozo de dulce del día","Tartaleta, kuchen o torta"],"1 pan amasado","2 sopaipillas","Salsa de manjar","Salsa de frambuesa","Mantequilla","Café a elección o té"]],
+  ["Once 3",["Paila de huevos","1 pan amasado","2 sopaipillas","Palta, queso y jamón","Salsa de manjar","Salsa de frambuesa","Mantequilla","Café a elección o té"]],
+];
+const li = x => Array.isArray(x) ? `<li>${esc(x[0])}<em>${esc(x[1])}</em></li>` : `<li>${esc(x)}</li>`;
+const onceCard = ([t,l,p="$8.900",extra=""]) => `<div class="once rev"><h3>${esc(t)}<span>${esc(p)}</span></h3><ul>${l.map(li).join("")}</ul>${extra}</div>`;
+const cafeTxt = `<p class="cafe">Café a elección: capuccino vainilla, mokaccino, americano o chocolate.</p>`;
+document.getElementById("onces-top").innerHTML =
+  `<div class="onces-foto rev" style="background-image:url(img/onces-1.jpg)" role="img" aria-label="Once con pan amasado, sopaipillas y paila de huevos"></div>` +
+  ONCES.map(o=>onceCard([o[0],o[1],"$8.900",cafeTxt])).join("");
+document.getElementById("onces-bot").innerHTML =
+  onceCard(["Menú niños",["1 hot dog","Papas fritas","1 dónut","1 chocolate caliente o jugo"],"$7.900"]) +
+  `<div class="once rev"><h3>Especiales</h3>${[["6 churros",3500],["6 sopaipillas",3000],["6 calzones rotos",4000]].map(item).join("")}</div>` +
+  `<div class="once rev"><h3>Café sabores</h3>${[["Café",2500],["Capuccino vainilla",3000],["Chocolate",3000],["Mokaccino",3000],["Té",2000]].map(item).join("")}</div>` +
+  `<div class="onces-foto rev" style="background-image:url(img/onces-2.jpg);border-radius:24px 24px 200px 200px" role="img" aria-label="Churros, calzones rotos y salsas"></div>`;
+
+/* ============== TABS ============== */
+const tabs = document.querySelectorAll(".tab");
+function abrir(id){
+  tabs.forEach(t=>{ const on = t.getAttribute("aria-controls")===id; t.setAttribute("aria-selected", on); document.getElementById(t.getAttribute("aria-controls")).hidden = !on; });
+  observar();
+}
+tabs.forEach(t=>t.addEventListener("click",()=>abrir(t.getAttribute("aria-controls"))));
+
+/* nav */
+const nav = document.getElementById("nav");
+const alBajar = ()=>nav.classList.toggle("solida", scrollY > innerHeight*0.5);
+addEventListener("scroll", alBajar, {passive:true}); alBajar();
+
+/* aparecer */
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("ver"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -6% 0px"}) : null;
+function observar(){ document.querySelectorAll(".rev:not(.ver)").forEach(el=> io ? io.observe(el) : el.classList.add("ver")); }
+observar();
+
+/* ============== RESERVAS → WHATSAPP ==============
+   Número del local en formato internacional, solo dígitos. Ej: "56912345678". Pendiente. */
+const WHATSAPP = "";
+const f = document.getElementById("form-reserva"), aviso = document.getElementById("r-aviso");
+const hoy = new Date();
+document.getElementById("r-fecha").min = `${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,"0")}-${String(hoy.getDate()).padStart(2,"0")}`;
+f.addEventListener("submit", e=>{
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  const faltan = ["nombre","telefono","fecha","hora","personas"].filter(k=>!String(d[k]||"").trim());
+  if (faltan.length){ aviso.textContent = "Completa nombre, teléfono, fecha, hora y personas."; f.querySelector(`[name=${faltan[0]}]`).focus(); return; }
+  const fecha = new Date(d.fecha+"T12:00").toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
+  const l = ["Hola Puerto Beats, quiero reservar una mesa:","",`• Nombre: ${d.nombre}`,`• Teléfono: ${d.telefono}`,`• Fecha: ${fecha}`,`• Hora: ${d.hora}`,`• Personas: ${d.personas}`];
+  if (d.momento) l.push(`• Para: ${d.momento}`);
+  if (String(d.comentarios||"").trim()) l.push(`• Comentarios: ${d.comentarios.trim()}`);
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(l.join("\n"))}`;
+  try { window.open(url, "_blank", "noopener"); } catch(_) {}
+  aviso.innerHTML = `<a class="btn cel" href="${url}" target="_blank" rel="noopener">Abrir WhatsApp</a>` + (WHATSAPP ? "" : " <span>Número del local pendiente.</span>");
+});
+}
+</script>
+</body>
+</html>
